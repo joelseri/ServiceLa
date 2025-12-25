@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Noter le prestataire{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-gradient text-white text-center py-4">
+                    <h3><i class="bi bi-star-fill me-2"></i>Noter votre prestation</h3>
+                </div>
+                <div class="card-body p-5">
+                    <!-- Info réservation -->
+                    <div class="alert alert-info mb-4">
+                        <div class="d-flex align-items-center">
+                            {% if booking.provider.imageName %}
+                                <img src="{{ vich_uploader_asset(booking.provider, 'imageFile') }}" 
+                                     alt="{{ booking.provider.name }}" 
+                                     class="rounded-circle me-3"
+                                     style="width: 60px; height: 60px; object-fit: cover;">
+                            {% else %}
+                                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center me-3"
+                                     style="width: 60px; height: 60px; font-size: 24px;">
+                                    <i class="bi bi-person"></i>
+                                </div>
+                            {% endif %}
+                            <div>
+                                <h5 class="mb-0">{{ booking.provider.name }}</h5>
+                                <p class="mb-0 text-muted">
+                                    <i class="bi bi-calendar3 me-1"></i>{{ booking.date|date('d/m/Y') }}
+                                    <i class="bi bi-clock ms-3 me-1"></i>{{ booking.time|date('H:i') }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulaire de notation -->
+                    {{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+                        
+                        <div class="mb-4">
+                            {{ form_label(form.score, null, {'label_attr': {'class': 'form-label fw-bold fs-5'}}) }}
+                            {{ form_widget(form.score) }}
+                            {{ form_errors(form.score) }}
+                            <div class="form-text">Sélectionnez votre note de satisfaction</div>
+                        </div>
+
+                        <div class="mb-4">
+                            {{ form_label(form.comment, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            {{ form_widget(form.comment) }}
+                            {{ form_errors(form.comment) }}
+                            <div class="form-text">Décrivez votre expérience pour aider les autres clients</div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg btn-primary">
+                                <i class="bi bi-send me-2"></i>Publier mon avis
+                            </button>
+                            <a href="{{ path('client_dashboard') }}" class="btn btn-lg btn-outline-secondary">
+                                <i class="bi bi-arrow-left me-2"></i>Retour
+                            </a>
+                        </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+
+            <!-- Rappel des bonnes pratiques -->
+            <div class="card mt-4 border-0 bg-light">
+                <div class="card-body">
+                    <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Conseils pour votre avis</h6>
+                    <ul class="mb-0 small">
+                        <li>Soyez honnête et constructif</li>
+                        <li>Décrivez les aspects qui vous ont satisfait ou déçu</li>
+                        <li>Restez respectueux envers le prestataire</li>
+                        <li>Votre avis aidera d'autres clients à faire leur choix</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.bg-gradient {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+}
+
+.card {
+    border-radius: 15px;
+}
+
+.card-header {
+    border-radius: 15px 15px 0 0 !important;
+}
+</style>
+{% endblock %}

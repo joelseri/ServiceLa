@@ -1,0 +1,728 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}ServiceLà — Trouvez le bon prestataire{% endblock %}
+
+{% block body %}
+<!-- Hero 2 colonnes -->
+<section class="hero-split-new">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Gauche: Texte + CTAs -->
+      <div class="col-lg-6">
+        <div class="hero-badge">
+          <i class="fas fa-star"></i>
+          <span>+500 prestataires vérifiés</span>
+        </div>
+        <h1 class="hero-title-new">Trouvez le <span class="highlight-text">bon prestataire</span><br>en quelques clics</h1>
+        <p class="hero-desc">Connectez-vous avec des professionnels qualifiés près de chez vous. Simple, rapide et sécurisé.</p>
+        <div class="hero-ctas-new">
+          <a href="#search" class="btn btn-blue-lg btn-cta-primary">
+            <span>Trouver un prestataire</span>
+            <i class="fas fa-arrow-right ms-2"></i>
+          </a>
+          <a href="{{ path('provider_new') }}" class="btn btn-white-lg">
+            <i class="fas fa-briefcase me-2"></i>
+            <span>Devenir prestataire</span>
+          </a>
+        </div>
+        <div class="hero-trust-badges">
+          <div class="trust-item">
+            <i class="fas fa-shield-check"></i>
+            <span>100% Sécurisé</span>
+          </div>
+          <div class="trust-item">
+            <i class="fas fa-clock"></i>
+            <span>Réponse rapide</span>
+          </div>
+          <div class="trust-item">
+            <i class="fas fa-star"></i>
+            <span>Avis vérifiés</span>
+          </div>
+        </div>
+      </div>
+      <!-- Droite: Illustration -->
+      <div class="col-lg-6 order-lg-2">
+        <div class="hero-illustration">
+          <div class="hero-media">
+            <picture>
+              <source srcset="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=70&fm=webp" type="image/webp">
+              <img 
+                src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1400&q=70&fm=webp" 
+                alt="Professionnels en intervention" 
+                class="hero-img-main hero-img-hero" 
+                loading="lazy"
+              >
+            </picture>
+            <div class="hero-media-overlay">
+              <span class="hero-chip">Interventions rapides</span>
+              <span class="hero-chip">Prestataires vérifiés</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Search providers - DÉPLACÉ EN HAUT -->
+<section id="search" class="search-section-modern">
+  <div class="container">
+    <div class="search-header-modern">
+      <h2 class="section-title-new text-center">Trouvez le prestataire idéal</h2>
+      <p class="search-subtitle">Recherchez parmi nos professionnels qualifiés et vérifiés</p>
+      <div class="text-center mt-3">
+        <a href="#providersGrid" class="btn btn-blue-sm">Voir les nouveaux prestataires</a>
+      </div>
+    </div>
+
+    <!-- Nouvelle carte de recherche -->
+    <div class="search-box-modern">
+      <form method="get" id="providersSearchForm">
+        <!-- Barre de recherche principale -->
+        <div class="main-search-bar">
+          <div class="search-icon-wrapper">
+            <i class="fas fa-search"></i>
+          </div>
+          <input 
+            type="text" 
+            name="search" 
+            value="{{ search }}" 
+            placeholder="Que recherchez-vous ? (plombier, coiffeur, développeur...)" 
+            class="main-search-input"
+            autocomplete="off"
+          >
+          <button type="submit" class="search-submit-btn">
+            <span>Rechercher</span>
+            <i class="fas fa-arrow-right ms-2"></i>
+          </button>
+        </div>
+
+        <!-- Filtres métier et zone -->
+        <div class="search-filters-row">
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="fas fa-briefcase"></i>
+              <span>Métier</span>
+            </label>
+            <div class="custom-select-wrapper" data-field="category">
+              <input 
+                type="text" 
+                name="category" 
+                value="{{ selectedCategory }}" 
+                placeholder="Tous les métiers" 
+                class="custom-select-input"
+                autocomplete="off"
+                readonly
+              >
+              <i class="fas fa-chevron-down dropdown-icon"></i>
+              <div class="custom-dropdown-menu">
+                <div class="dropdown-search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" placeholder="Rechercher un métier..." class="dropdown-search-input">
+                </div>
+                <div class="dropdown-options">
+                  <div class="dropdown-option" data-value="">Tous les métiers</div>
+                  {% for cat in categories %}
+                  <div class="dropdown-option" data-value="{{ cat }}">
+                    <i class="fas fa-briefcase"></i>
+                    <span>{{ cat }}</span>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-group">
+            <label class="filter-label">
+              <i class="fas fa-location-dot"></i>
+              <span>Zone</span>
+            </label>
+            <div class="custom-select-wrapper" data-field="zone">
+              <input 
+                type="text" 
+                name="zone" 
+                value="{{ selectedZone }}" 
+                placeholder="Toutes les zones" 
+                class="custom-select-input"
+                autocomplete="off"
+                readonly
+              >
+              <i class="fas fa-chevron-down dropdown-icon"></i>
+              <div class="custom-dropdown-menu">
+                <div class="dropdown-search-box">
+                  <i class="fas fa-search"></i>
+                  <input type="text" placeholder="Rechercher une zone..." class="dropdown-search-input">
+                </div>
+                <div class="dropdown-options">
+                  <div class="dropdown-option" data-value="">Toutes les zones</div>
+                  {% for z in zones %}
+                  <div class="dropdown-option" data-value="{{ z }}">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>{{ z }}</span>
+                  </div>
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {% if search or selectedCategory or selectedZone %}
+          <div class="filter-reset">
+            <a href="{{ path('app_home') }}" class="reset-filters-btn">
+              <i class="fas fa-times-circle me-2"></i>
+              Réinitialiser
+            </a>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Catégories populaires -->
+        {% if categories|length > 0 %}
+        <div class="popular-categories">
+          <span class="popular-label">
+            <i class="fas fa-fire me-2"></i>Populaires
+          </span>
+          <div class="category-chips">
+            {% for cat in categories|slice(0,6) %}
+            <button type="button" class="category-chip" data-category="{{ cat }}">
+              {{ cat }}
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+      </form>
+    </div>
+
+    <!-- En-tête résultats -->
+    <div class="results-header">
+      <div class="results-count"><strong>{{ providers|length }}</strong> prestataires trouvés</div>
+      <div class="results-subtext">Affichage des 10 derniers prestataires inscrits, avec leurs missions réalisées.</div>
+      <div class="results-actions">
+        <label class="sort-label me-2"><i class="fas fa-arrow-down-a-z me-1"></i>Trier</label>
+        <select id="sortSelect" class="form-select sort-select">
+          <option value="relevance">Pertinence</option>
+          <option value="name-asc">Nom A → Z</option>
+          <option value="name-desc">Nom Z → A</option>
+          <option value="rating-desc">Note décroissante</option>
+        </select>
+      </div>
+    </div>
+
+    {% if providers|length == 0 %}
+      <div class="empty-state">
+        <div class="empty-icon"><i class="fas fa-search"></i></div>
+        <h4>Pas de résultat pour votre recherche</h4>
+        <p>Essayez avec un autre mot-clé, changez de métier ou élargissez la zone.</p>
+        <a href="{{ path('app_home') }}" class="btn btn-blue-sm">Réinitialiser les filtres</a>
+      </div>
+    {% endif %}
+
+    <div class="providers-grid-new" id="providersGrid">
+      {% for provider in providers %}
+        <div class="provider-card-new" data-name="{{ provider.name|lower }}" data-rating="{{ provider.ratingAverage ?? 0 }}">
+          <div class="provider-img-new">
+            {% if provider.imageName %}
+              <a href="{{ path('provider_profile', {'id': provider.id}) }}" class="provider-link-img">
+                <img src="{{ vich_uploader_asset(provider, 'imageFile') }}" alt="{{ provider.name }}">
+              </a>
+            {% else %}
+              <a href="{{ path('provider_profile', {'id': provider.id}) }}" class="provider-link-img">
+                <div class="provider-placeholder-new"><i class="fas fa-user-tie"></i></div>
+              </a>
+            {% endif %}
+            {% if provider.isVerified %}<div class="verified-badge-new"><i class="fas fa-check-circle"></i></div>{% endif %}
+          </div>
+          <h4>
+            <a href="{{ path('provider_profile', {'id': provider.id}) }}" class="provider-link-name">{{ provider.name }}</a>
+          </h4>
+          <p class="provider-category-new">{{ provider.category }}</p>
+          <div class="provider-meta-new">
+            {% set daysSince = ("now"|date('U') - provider.createdAt|date('U')) / 86400 %}
+            {% if daysSince < 7 %}
+              {% set daysLeft = 7 - (daysSince|round(0, 'floor')) %}
+              <span class="provider-badge-new">Nouveau · {{ daysLeft }}j</span>
+            {% endif %}
+            <span class="provider-missions"><i class="fas fa-briefcase me-1"></i>{{ provider.bookings|length }} mission{{ provider.bookings|length > 1 ? 's' : '' }}</span>
+          </div>
+          {% if provider.ratingAverage %}
+            <div class="provider-rating-new">★ {{ provider.ratingAverage }} ({{ provider.ratings|length }})</div>
+          {% else %}
+            <div class="provider-rating-new text-muted">Pas encore noté</div>
+          {% endif %}
+          <p class="provider-zone-new"><i class="fas fa-map-marker-alt"></i> {{ provider.zone }}</p>
+          <a href="{{ path('booking_new', {'id': provider.id}) }}" class="btn btn-sm btn-blue-sm w-100">Réserver</a>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Chiffres Clés -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-card-modern">
+        <div class="stat-icon">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" data-target="500">0</span>+
+          <p class="stat-label">Prestataires vérifiés</p>
+        </div>
+      </div>
+      <div class="stat-card-modern">
+        <div class="stat-icon">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" data-target="2500">0</span>+
+          <p class="stat-label">Missions réalisées</p>
+        </div>
+      </div>
+      <div class="stat-card-modern">
+        <div class="stat-icon">
+          <i class="fas fa-star"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" data-target="98">0</span>%
+          <p class="stat-label">Clients satisfaits</p>
+        </div>
+      </div>
+      <div class="stat-card-modern">
+        <div class="stat-icon">
+          <i class="fas fa-map-marker-alt"></i>
+        </div>
+        <div class="stat-content">
+          <span class="stat-number" data-target="50">0</span>+
+          <p class="stat-label">Villes couvertes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comment ça marche -->
+<section class="how-works-new">
+  <div class="container">
+    <div class="section-header-centered">
+      <span class="section-tag">Simple et rapide</span>
+      <h2 class="section-title-new text-center">Comment ça marche ?</h2>
+      <p class="section-subtitle">Trouvez votre prestataire en 3 étapes faciles</p>
+    </div>
+    <div class="steps-new">
+      <div class="step-item-new" data-step="1">
+        <div class="step-number">01</div>
+        <div class="step-icon-new"><i class="fas fa-search"></i></div>
+        <h4>Recherchez</h4>
+        <p>Décrivez votre besoin et trouvez des professionnels qualifiés près de chez vous.</p>
+      </div>
+      <div class="step-connector">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+      <div class="step-item-new" data-step="2">
+        <div class="step-number">02</div>
+        <div class="step-icon-new"><i class="fas fa-user-check"></i></div>
+        <h4>Comparez</h4>
+        <p>Consultez les profils, avis clients et tarifs pour faire le bon choix.</p>
+      </div>
+      <div class="step-connector">
+        <i class="fas fa-arrow-right"></i>
+      </div>
+      <div class="step-item-new" data-step="3">
+        <div class="step-number">03</div>
+        <div class="step-icon-new"><i class="fas fa-calendar-check"></i></div>
+        <h4>Réservez</h4>
+        <p>Prenez rendez-vous en ligne et profitez d'un service de qualité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Services populaires -->
+<section class="services-popular-new">
+  <div class="container">
+    <h2 class="section-title-new text-center">Services populaires</h2>
+    <div class="services-grid-new">
+      <div class="service-item-new">
+        <div class="service-icon-new service-icon-blue"><i class="fas fa-tools"></i></div>
+        <h4>Plomberie</h4>
+        <p>Réparations et installations.</p>
+      </div>
+      <div class="service-item-new">
+        <div class="service-icon-new service-icon-dark"><i class="fas fa-code"></i></div>
+        <h4>Développement Web</h4>
+        <p>Sites et applications.</p>
+      </div>
+      <div class="service-item-new">
+        <div class="service-icon-new service-icon-cyan"><i class="fas fa-broom"></i></div>
+        <h4>Ménage</h4>
+        <p>Entretien de votre maison.</p>
+      </div>
+      <div class="service-item-new">
+        <div class="service-icon-new service-icon-orange"><i class="fas fa-pencil-ruler"></i></div>
+        <h4>Design</h4>
+        <p>Création graphique.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pourquoi nous choisir -->
+<section class="why-choose-new">
+  <div class="container">
+    <h2 class="section-title-new text-center mb-5">Pourquoi nous choisir ?</h2>
+    <div class="row g-4">
+      <div class="col-md-6">
+        <div class="why-card">
+          <h4 class="mb-4">Pour les clients</h4>
+          <div class="checklist-new">
+            <div class="check-item-new"><i class="fas fa-check"></i> Prestataires vérifiés</div>
+            <div class="check-item-new"><i class="fas fa-check"></i> Gain de temps</div>
+            <div class="check-item-new"><i class="fas fa-check"></i> Paiement sécurisé</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="why-card">
+          <h4 class="mb-4">Pour les prestataires</h4>
+          <div class="checklist-new">
+            <div class="check-item-new"><i class="fas fa-check"></i> Visibilité accrue</div>
+            <div class="check-item-new"><i class="fas fa-check"></i> Plus de clients</div>
+            <div class="check-item-new"><i class="fas fa-check"></i> Gestion simplifiée</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Témoignages -->
+<section class="testimonials-new">
+  <div class="container">
+    <h2 class="section-title-new text-center">Ils témoignent</h2>
+    <div class="testimonials-grid-new">
+      <div class="testimonial-item-new">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop" alt="Sophie L." class="testimonial-photo">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-author"><strong>Sophie L.</strong></p>
+        <p class="testimonial-text">"Service rapide et professionnel. Très satisfaite !"</p>
+      </div>
+      <div class="testimonial-item-new">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop" alt="Marc D." class="testimonial-photo">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-author"><strong>Marc D.</strong></p>
+        <p class="testimonial-text">"Des clients sérieux et des missions régulières."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA final bleu -->
+<section class="cta-blue-new">
+  <div class="container text-center">
+    <h2>Rejoignez une communauté de professionnels de confiance</h2>
+    <div class="cta-buttons-new">
+      <a href="{{ path('app_register') }}" class="btn btn-white-lg">S'inscrire gratuitement</a>
+      <a href="{{ path('provider_new') }}" class="btn btn-white-lg">Devenir prestataire</a>
+    </div>
+  </div>
+</section>
+
+{% block javascripts %}
+  {{ parent() }}
+  <script>
+    // Scroll doux vers la zone de recherche si l'ancre est présente
+    (function() {
+      if (window.location.hash !== '#search') return;
+      const target = document.getElementById('search');
+      if (!target) return;
+      // rAF pour laisser le layout se stabiliser sans timeout arbitraire
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+    })();
+
+    // Nouvelle gestion des dropdowns personnalisés
+    (function() {
+      const form = document.getElementById('providersSearchForm');
+      if (!form) return;
+
+      // Soumission qui reste ancrée sur la zone de recherche
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const params = new URLSearchParams();
+        const searchValue = form.querySelector('input[name="search"]')?.value.trim();
+        const categoryValue = form.querySelector('input[name="category"]')?.value.trim();
+        const zoneValue = form.querySelector('input[name="zone"]')?.value.trim();
+
+        if (searchValue) params.set('search', searchValue);
+        if (categoryValue) params.set('category', categoryValue);
+        if (zoneValue) params.set('zone', zoneValue);
+
+        const query = params.toString();
+        const url = query ? `${window.location.pathname}?${query}#search` : `${window.location.pathname}#search`;
+        window.location.href = url;
+      });
+
+      // Gérer les dropdowns custom
+      document.querySelectorAll('.custom-select-wrapper').forEach(wrapper => {
+        const input = wrapper.querySelector('.custom-select-input');
+        const menu = wrapper.querySelector('.custom-dropdown-menu');
+        const searchInput = menu.querySelector('.dropdown-search-input');
+        const optionsContainer = menu.querySelector('.dropdown-options');
+        const allOptions = Array.from(optionsContainer.querySelectorAll('.dropdown-option'));
+
+        // Toggle dropdown
+        input.addEventListener('click', (e) => {
+          e.stopPropagation();
+          // Fermer les autres
+          document.querySelectorAll('.custom-select-wrapper.active').forEach(w => {
+            if (w !== wrapper) w.classList.remove('active');
+          });
+          wrapper.classList.toggle('active');
+          if (wrapper.classList.contains('active')) {
+            searchInput.focus();
+          }
+        });
+
+        // Recherche dans le dropdown
+        searchInput.addEventListener('input', () => {
+          const filter = searchInput.value.toLowerCase();
+          allOptions.forEach(option => {
+            const text = option.textContent.toLowerCase();
+            option.style.display = text.includes(filter) ? 'flex' : 'none';
+          });
+        });
+
+        // Sélection d'une option
+        allOptions.forEach(option => {
+          option.addEventListener('click', () => {
+            const value = option.dataset.value;
+            const field = wrapper.dataset.field;
+            const placeholder = field === 'category' ? 'Tous les métiers' : 'Toutes les zones';
+            // Affiche le libellé mais n'envoie rien pour les options "Tous"
+            if (!value) {
+              input.value = '';
+              input.placeholder = placeholder;
+            } else {
+              input.value = value;
+              input.placeholder = placeholder;
+            }
+            
+            // Marquer comme sélectionné
+            allOptions.forEach(opt => opt.classList.remove('selected'));
+            option.classList.add('selected');
+            
+            wrapper.classList.remove('active');
+            searchInput.value = '';
+            allOptions.forEach(opt => opt.style.display = 'flex');
+
+            // Soumettre immédiatement après sélection pour mettre à jour les résultats
+            form.requestSubmit();
+          });
+        });
+      });
+
+      // Fermer au clic extérieur
+      document.addEventListener('click', () => {
+        document.querySelectorAll('.custom-select-wrapper.active').forEach(w => {
+          w.classList.remove('active');
+        });
+      });
+
+      // Chips de catégories
+      document.querySelectorAll('.category-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const category = chip.dataset.category;
+          const categoryInput = form.querySelector('input[name="category"]');
+          if (categoryInput) {
+            categoryInput.value = category;
+            form.requestSubmit();
+          }
+        });
+      });
+    })();
+
+    // Tri des résultats
+    (function(){
+      const select = document.getElementById('sortSelect');
+      const grid = document.getElementById('providersGrid');
+      if (!select || !grid) return;
+      select.addEventListener('change', function(){
+        const cards = Array.from(grid.children);
+        let comparator = null;
+        switch(this.value){
+          case 'name-asc':
+            comparator = (a,b) => a.dataset.name.localeCompare(b.dataset.name);
+            break;
+          case 'name-desc':
+            comparator = (a,b) => b.dataset.name.localeCompare(a.dataset.name);
+            break;
+          case 'rating-desc':
+            comparator = (a,b) => parseFloat(b.dataset.rating) - parseFloat(a.dataset.rating);
+            break;
+          default:
+            comparator = null;
+        }
+        if (comparator){
+          cards.sort(comparator).forEach(card => grid.appendChild(card));
+        }
+      });
+    })();
+
+    // Animation des compteurs
+    (function(){
+      const observerOptions = {
+        threshold: 0.5,
+        rootMargin: '0px'
+      };
+
+      const animateCounter = (element) => {
+        const target = parseInt(element.dataset.target);
+        const duration = 2000;
+        const step = target / (duration / 16);
+        let current = 0;
+        
+        const timer = setInterval(() => {
+          current += step;
+          if (current >= target) {
+            element.textContent = target;
+            clearInterval(timer);
+          } else {
+            element.textContent = Math.floor(current);
+          }
+        }, 16);
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !entry.target.classList.contains('animated')) {
+            entry.target.classList.add('animated');
+            animateCounter(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('.stat-number').forEach(counter => {
+        observer.observe(counter);
+      });
+    })();
+
+    // Accordéon FAQ
+    (function(){
+      document.querySelectorAll('.faq-question').forEach(question => {
+        question.addEventListener('click', () => {
+          const item = question.parentElement;
+          const wasActive = item.classList.contains('active');
+          
+          // Fermer tous les autres
+          document.querySelectorAll('.faq-item.active').forEach(activeItem => {
+            activeItem.classList.remove('active');
+          });
+          
+          // Toggle l'item cliqué
+          if (!wasActive) {
+            item.classList.add('active');
+          }
+        });
+      });
+    })();
+  </script>
+{% endblock %}
+
+<!-- FAQ Section -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-header-centered">
+      <span class="section-tag">Questions fréquentes</span>
+      <h2 class="section-title">Tout ce que vous devez savoir</h2>
+      <p class="section-subtitle">Réponses aux questions les plus courantes</p>
+    </div>
+
+    <div class="faq-container">
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Est-ce vraiment gratuit ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Oui, l'inscription et la recherche de prestataires sont 100% gratuites pour les clients. Vous ne payez que pour le service réalisé, directement au prestataire selon le tarif convenu.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Comment sont vérifiés les prestataires ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Chaque prestataire passe par un processus de vérification incluant la validation des documents professionnels, des assurances, et des références. Nous vérifions également leurs réalisations et leur expérience avant de les accepter sur la plateforme.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Que se passe-t-il si je ne suis pas satisfait ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Votre satisfaction est notre priorité. En cas de problème, notre service client est à votre écoute pour trouver une solution. Vous pouvez également laisser un avis qui aidera les autres utilisateurs et nous permettra d'améliorer la qualité de nos services.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Combien de temps pour trouver un prestataire ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>En moyenne, vous recevez des propositions dans les 24h. Pour des besoins urgents, de nombreux prestataires sont disponibles immédiatement. Vous pouvez filtrer par disponibilité pour trouver quelqu'un rapidement.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Puis-je annuler une réservation ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Oui, vous pouvez annuler votre réservation selon les conditions d'annulation définies par le prestataire. La plupart acceptent les annulations gratuites jusqu'à 48h avant l'intervention prévue.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-question">
+          <h3>Comment fonctionne le paiement ?</h3>
+          <i class="fas fa-chevron-down"></i>
+        </div>
+        <div class="faq-answer">
+          <p>Le paiement s'effectue directement avec le prestataire selon les modalités que vous convenez ensemble (espèces, virement, carte). Notre plateforme ne prend aucune commission sur les transactions.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer-new">
+  <div class="container">
+    <div class="footer-links">
+      <a href="#">À propos</a>
+      <span class="footer-separator">|</span>
+      <a href="#">FAQ</a>
+      <span class="footer-separator">|</span>
+      <a href="#">Blog</a>
+      <span class="footer-separator">|</span>
+      <a href="#">Mentions légales</a>
+    </div>
+    <div class="footer-social">
+      <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+  </div>
+</footer>
+{% endblock %}

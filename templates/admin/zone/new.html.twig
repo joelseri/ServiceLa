@@ -1,0 +1,58 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Nouvelle Zone{% endblock %}
+
+{% block breadcrumbs %}
+    <div class="d-flex align-items-center mb-3 text-muted" style="gap: 0.35rem;">
+        <a href="{{ path('admin_dashboard') }}" class="text-muted text-decoration-none">Dashboard</a>
+        <span>·</span>
+        <a href="{{ path('admin_zone_index') }}" class="text-muted text-decoration-none">Zones</a>
+        <span>·</span>
+        <span>Nouvelle zone</span>
+    </div>
+{% endblock %}
+
+{% block admin_content %}
+<div class="admin-container">
+    <div class="admin-hero mb-4">
+        <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between" style="gap: 0.75rem;">
+            <div>
+                <h1 class="mb-1">Créer une nouvelle zone</h1>
+                <p class="mb-0" style="color: var(--text-muted);">Ajoutez une zone pour organiser vos prestataires et disponibilités.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-card">
+        {{ form_start(form, {'attr': {'class': 'row g-4'}}) }}
+            <div class="col-md-6">
+                {{ form_label(form.name, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                {{ form_errors(form.name) }}
+            </div>
+
+            <div class="col-md-6">
+                {{ form_label(form.code, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.code, {'attr': {'class': 'form-control'}}) }}
+                <small class="form-text" style="color: var(--text-muted);">Code court pour identifier rapidement la zone.</small>
+                {{ form_errors(form.code) }}
+            </div>
+
+            <div class="col-12">
+                {{ form_label(form.description, null, {'label_attr': {'class': 'fw-semibold'}}) }}
+                {{ form_widget(form.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                {{ form_errors(form.description) }}
+            </div>
+
+            <div class="col-12 d-flex flex-wrap gap-2 mt-2">
+                <button type="submit" class="btn btn-gradient">
+                    <i class="fas fa-save me-1"></i> Créer
+                </button>
+                <a href="{{ path('admin_zone_index') }}" class="btn btn-ghost">
+                    <i class="fas fa-times me-1"></i> Annuler
+                </a>
+            </div>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

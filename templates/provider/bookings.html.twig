@@ -1,0 +1,157 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réservations de {{ provider.name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <i class="fas fa-check-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+
+            <div class="d-flex align-items-center mb-4">
+                {% if provider.imageName %}
+                    <img src="{{ vich_uploader_asset(provider, 'imageFile') }}" alt="{{ provider.name }}" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                {% endif %}
+                <div>
+                    <h1 class="mb-1">{{ provider.name }}</h1>
+                    <p class="text-muted mb-0">{{ provider.description }}</p>
+                    <small class="text-primary"><i class="fas fa-briefcase me-1"></i>{{ provider.category }} • <i class="fas fa-map-marker-alt me-1"></i>{{ provider.zone }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row mb-5">
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <h3 class="text-primary">{{ totalBookings }}</h3>
+                <p class="text-muted mb-0">Total réservations</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <h3 class="text-success">{{ confirmedBookings }}</h3>
+                <p class="text-muted mb-0">Confirmées</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <h3 class="text-warning">{{ pendingBookings }}</h3>
+                <p class="text-muted mb-0">En attente</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="stat-card text-center">
+                <h3 class="text-danger">{{ rejectedBookings }}</h3>
+                <p class="text-muted mb-0">Refusées</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bookings List -->
+    {% if bookings|length > 0 %}
+        <div class="row">
+            {% for booking in bookings %}
+                <div class="col-lg-6 col-xl-4 mb-4">
+                    <div class="provider-card card h-100">
+                        <div class="card-header bg-light">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <small class="text-muted">
+                                    <i class="fas fa-calendar me-1"></i>{{ booking.date|date('d/m/Y') }}
+                                </small>
+                                <span class="badge bg-{{ booking.status == 'pending' ? 'warning' : (booking.status == 'confirmed' ? 'success' : 'secondary') }}">
+                                    <i class="fas fa-{{ booking.status == 'pending' ? 'clock' : (booking.status == 'confirmed' ? 'check' : 'times') }} me-1"></i>
+                                    {{ booking.status == 'pending' ? 'En attente' : (booking.status == 'confirmed' ? 'Confirmée' : 'Refusée') }}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="card-title mb-2">
+                                    <i class="fas fa-clock me-2 text-primary"></i>{{ booking.time|date('H:i') }}
+                                </h6>
+                                <p class="card-text mb-2">
+                                    <i class="fas fa-phone me-2 text-muted"></i>
+                                    <strong>Client:</strong> {{ booking.client.phone }}
+                                </p>
+                                {% if booking.price %}
+                                    <p class="card-text mb-3">
+                                        <i class="fas fa-euro-sign me-2 text-success"></i>
+                                        <strong>Prix:</strong> {{ booking.price }} €
+                                    </p>
+                                {% endif %}
+                            </div>
+
+                            {% if booking.status == 'pending' %}
+                                <div class="d-flex gap-2">
+                                    <a href="{{ path('provider_booking_accept', {providerId: provider.id, bookingId: booking.id}) }}"
+                                       class="btn btn-success flex-fill">
+                                        <i class="fas fa-check me-1"></i>Accepter
+                                    </a>
+                                    <a href="{{ path('provider_booking_reject', {providerId: provider.id, bookingId: booking.id}) }}"
+                                       class="btn btn-danger flex-fill">
+                                        <i class="fas fa-times me-1"></i>Refuser
+                                    </a>
+                                </div>
+                            {% else %}
+                                <div class="text-center text-muted">
+                                    <i class="fas fa-info-circle me-1"></i>Aucune action disponible
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-5">
+            <div class="empty-state">
+                <i class="fas fa-calendar-times"></i>
+                <h4 class="mt-3">Aucune réservation</h4>
+                <p class="text-muted">Vous n'avez pas encore de réservations.</p>
+                <a href="{{ path('app_home') }}" class="btn btn-primary">
+                    <i class="fas fa-arrow-left me-2"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Navigation -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <a href="{{ path('provider_edit', {'id': provider.id}) }}" class="btn btn-outline-primary me-2">
+                <i class="fas fa-edit me-1"></i>Modifier mon profil
+            </a>
+            <a href="{{ path('app_home') }}" class="btn btn-secondary">
+                <i class="fas fa-home me-1"></i>Retour à l'accueil
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Debug Info (temporaire) -->
+{% if app.debug %}
+    <div class="container mt-5">
+        <div class="alert alert-info">
+            <h5>Debug Info:</h5>
+            <p><strong>Provider ID:</strong> {{ provider.id }}</p>
+            <p><strong>Provider Name:</strong> {{ provider.name }}</p>
+            <p><strong>Bookings Count:</strong> {{ bookings|length }}</p>
+            {% if bookings %}
+                <p><strong>Sample Booking:</strong> ID {{ bookings[0].id }}, Status: {{ bookings[0].status }}</p>
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+{% endblock %}

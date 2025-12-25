@@ -1,0 +1,118 @@
+/* Thématisation admin via variables CSS */
+/* Les valeurs des variables sont définies dans le layout admin (base_admin) */
+
+body.admin {
+  background: var(--admin-bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* Tableaux */
+body.admin .table {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  overflow: hidden;
+  color: var(--text);
+  margin-bottom: 2rem;
+}
+
+body.admin .table thead {
+  background: var(--table-head-bg);
+}
+
+body.admin .table thead th {
+  background: transparent;
+  color: var(--text-strong);
+  font-weight: 700;
+  border: none;
+  padding: 1.25rem;
+  border-bottom: 2px solid var(--accent-border-strong);
+  letter-spacing: 0.5px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+}
+
+body.admin .table tbody td {
+  color: var(--text);
+  border: none;
+  padding: 1rem;
+  border-bottom: 1px solid var(--card-divider);
+  background: transparent;
+}
+
+body.admin .table tbody tr {
+  transition: all 0.3s ease;
+}
+
+body.admin .table tbody tr:hover {
+  background: var(--row-hover);
+}
+
+body.admin .table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Badges */
+body.admin .badge {
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+/* Laisser les couleurs Bootstrap pour les badges, mais assurer le contraste si nécessaire */
+body.admin .badge.bg-warning {
+  color: var(--badge-warning-text);
+}
+
+/* Conteneur principal */
+body.admin main {
+  background: transparent;
+}
+
+/* Titres */
+body.admin h1, body.admin h2, body.admin h3 {
+  color: var(--text-strong);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 2rem;
+}
+
+body.admin h1 {
+  font-size: 2.5rem;
+}
+
+body.admin h2 {
+  font-size: 2rem;
+}
+
+/* Texte petit */
+body.admin small {
+  color: var(--text-muted);
+}
+
+/* Pagination */
+body.admin .pagination {
+  gap: 0.5rem;
+}
+
+body.admin .page-link {
+  background: var(--pill-bg);
+  color: var(--pill-text);
+  border: 1px solid var(--pill-border);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+body.admin .page-link:hover {
+  background: var(--pill-bg-hover);
+  color: var(--pill-text-hover);
+  border-color: var(--pill-border-hover);
+}
+
+body.admin .page-item.active .page-link {
+  background: var(--accent-gradient);
+  border-color: var(--accent-border-strong);
+  color: var(--accent-on);
+}

@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Test Page{% endblock %}
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row">
+            <div class="col-md-12">
+                <h1 class="text-center">Hello {{ controller_name }}!</h1>
+                <p class="text-center">Cette page de test utilise Bootstrap pour un design moderne.</p>
+                <div class="alert alert-success" role="alert">
+                    Bootstrap est intégré avec succès !
+                </div>
+                <div class="text-center">
+                    <button class="btn btn-primary">Bouton Bootstrap</button>
+                    <a href="/" class="btn btn-secondary ms-2">Retour à l'accueil</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}

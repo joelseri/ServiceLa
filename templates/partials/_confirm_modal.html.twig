@@ -1,0 +1,169 @@
+<!-- Modal de confirmation premium - PURE CSS/JS SIMPLE -->
+<div id="confirmModal" style="
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  justify-content: center;
+  align-items: center;
+">
+  <div style="
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(31, 41, 55, 0.95) 100%);
+    border-radius: 24px;
+    border: 1px solid rgba(102, 126, 234, 0.3);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4), 0 0 60px rgba(102, 126, 234, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    text-align: center;
+    max-width: 450px;
+    width: 90%;
+    animation: slideUpModal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  ">
+    <!-- Icône animée -->
+    <div style="
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      margin: 0 auto 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+      animation: pulseIcon 2s ease-in-out infinite;
+    ">
+      <i class="fas fa-exclamation" style="font-size: 2.8rem; color: white; font-weight: 900;"></i>
+    </div>
+
+    <!-- Titre -->
+    <h5 style="color: #fff; font-weight: 800; font-size: 1.6rem; letter-spacing: 0.3px; margin: 0 0 0.5rem;">Confirmation requise</h5>
+    
+    <!-- Sous-titre -->
+    <p style="color: rgba(255, 255, 255, 0.5); font-size: 0.9rem; margin: 0 0 1.5rem; font-weight: 500;">Merci de confirmer votre action</p>
+
+    <!-- Message -->
+    <p id="confirmModalMessage" style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; line-height: 1.7; margin: 0 0 2.5rem; font-weight: 500; letter-spacing: 0.3px;">Êtes-vous sûr de vouloir effectuer cette action ?</p>
+
+    <!-- Divider -->
+    <div style="height: 1px; background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.3), transparent); margin-bottom: 2rem;"></div>
+
+    <!-- Boutons -->
+    <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 2rem;">
+      <!-- Annuler -->
+      <button type="button" id="confirmModalCancel" style="
+        border-radius: 14px;
+        font-weight: 700;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.05) 100%);
+        color: rgba(255, 255, 255, 0.95);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        transition: all 0.3s;
+        font-size: 0.95rem;
+        min-width: 150px;
+        letter-spacing: 0.5px;
+        padding: 0.75rem 1.5rem;
+        cursor: pointer;
+      ">
+        Annuler
+      </button>
+
+      <!-- Confirmer -->
+      <button type="button" id="confirmModalOk" style="
+        border-radius: 14px;
+        font-weight: 700;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        transition: all 0.3s;
+        font-size: 0.95rem;
+        min-width: 150px;
+        letter-spacing: 0.5px;
+        padding: 0.75rem 1.5rem;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        cursor: pointer;
+      ">
+        Confirmer
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes pulseIcon {
+  0%, 100% { box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4); }
+  50% { box-shadow: 0 10px 50px rgba(102, 126, 234, 0.6); }
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(50px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+</style>
+
+<script>
+function showConfirmModal(message, callback) {
+  const modal = document.getElementById('confirmModal');
+  const messageElement = document.getElementById('confirmModalMessage');
+  const okButton = document.getElementById('confirmModalOk');
+  const cancelButton = document.getElementById('confirmModalCancel');
+  
+  messageElement.textContent = message;
+  modal.style.display = 'flex';
+  
+  // Cloner les boutons pour supprimer les anciens listeners
+  const newOkButton = okButton.cloneNode(true);
+  const newCancelButton = cancelButton.cloneNode(true);
+  
+  okButton.parentNode.replaceChild(newOkButton, okButton);
+  cancelButton.parentNode.replaceChild(newCancelButton, cancelButton);
+  
+  // Ajouter les nouveaux listeners
+  newOkButton.addEventListener('click', function() {
+    modal.style.display = 'none';
+    if (callback) callback();
+  });
+  
+  newCancelButton.addEventListener('click', function() {
+    modal.style.display = 'none';
+  });
+  
+  // Fermer en cliquant sur le backdrop
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+    }
+  }, { once: true });
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  // Intercepter les soumissions de formulaires
+  document.querySelectorAll('form').forEach(function(form) {
+    form.addEventListener('submit', function(e) {
+      const confirmButton = form.querySelector('[type="submit"][data-confirm]');
+      if (confirmButton) {
+        e.preventDefault();
+        const message = confirmButton.getAttribute('data-confirm');
+        showConfirmModal(message, function() {
+          form.submit();
+        });
+      }
+    });
+  });
+  
+  // Intercepter les liens avec data-confirm
+  document.querySelectorAll('a[data-confirm]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      e.preventDefault();
+      const message = this.getAttribute('data-confirm');
+      const href = this.getAttribute('href');
+      showConfirmModal(message, function() {
+        window.location.href = href;
+      });
+    });
+  });
+});
+</script>

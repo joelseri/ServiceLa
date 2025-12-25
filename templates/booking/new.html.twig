@@ -1,0 +1,331 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Réserver {{ provider.name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Provider Info Header -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="d-flex align-items-center mb-4">
+                {% if provider.imageName %}
+                    <img src="{{ vich_uploader_asset(provider, 'imageFile') }}" alt="{{ provider.name }}" class="rounded-circle me-3" style="width: 80px; height: 80px; object-fit: cover;">
+                {% else %}
+                    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 80px; height: 80px;">
+                        <i class="fas fa-user-tie fa-2x"></i>
+                    </div>
+                {% endif %}
+                <div>
+                    <h1 class="mb-1">Réserver {{ provider.name }}</h1>
+                    <p class="text-muted mb-0">{{ provider.description }}</p>
+                    <small class="text-primary"><i class="fas fa-briefcase me-1"></i>{{ provider.category }} • <i class="fas fa-map-marker-alt me-1"></i>{{ provider.zone }}</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Disponibilités -->
+    {% if availabilitiesByDay is not empty %}
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Créneaux disponibles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            {% for dayKey, dayName in daysInFrench %}
+                                {% if availabilitiesByDay[dayKey] is defined %}
+                                    <div class="col-md-6 mb-3">
+                                        <div class="day-schedule">
+                                            <h6 class="text-primary mb-2">
+                                                <i class="fas fa-calendar-day me-2"></i>{{ dayName }}
+                                            </h6>
+                                            <div class="time-slots">
+                                                {% for availability in availabilitiesByDay[dayKey] %}
+                                                    <div class="time-slot">
+                                                        <i class="fas fa-clock text-success me-2"></i>
+                                                        <strong>{{ availability.startTime|date('H:i') }}</strong>
+                                                        <span class="text-muted mx-2">→</span>
+                                                        <strong>{{ availability.endTime|date('H:i') }}</strong>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-danger mb-4">
+            <i class="fas fa-times-circle me-2"></i>
+            <strong>Réservation indisponible</strong><br>
+            Ce prestataire n'a pas encore défini ses créneaux de disponibilité. Veuillez réessayer plus tard ou contacter directement le prestataire au {{ provider.phone }}.
+        </div>
+        
+        <div class="text-center mb-4">
+            <a href="/" class="btn btn-primary">
+                <i class="fas fa-arrow-left me-2"></i>Retour à l'accueil
+            </a>
+        </div>
+    {% endif %}
+
+    {% if availabilitiesByDay is not empty %}
+    <!-- Booking Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="provider-card card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-calendar-plus me-2"></i>Détails de la réservation</h5>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form, { attr: { class: 'needs-validation' } }) }}
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.date.vars.id }}" class="form-label">
+                                <i class="fas fa-calendar me-2"></i>Date souhaitée
+                            </label>
+                            {{ form_widget(form.date, { attr: { class: 'form-control', id: 'booking_date' } }) }}
+                            {% if availabilitiesByDay is not empty %}
+                                <small class="text-muted">
+                                    Disponible : 
+                                    {% for dayKey, dayName in daysInFrench %}
+                                        {% if availabilitiesByDay[dayKey] is defined %}
+                                            <span class="badge bg-success me-1">{{ dayName }}</span>
+                                        {% endif %}
+                                    {% endfor %}
+                                </small>
+                            {% endif %}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.date) }}
+                            </div>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label for="{{ form.time.vars.id }}" class="form-label">
+                                <i class="fas fa-clock me-2"></i>Heure souhaitée
+                            </label>
+                            <select id="time-select" class="form-control" disabled>
+                                <option value="">Sélectionnez d'abord une date</option>
+                            </select>
+                            {{ form_widget(form.time, { attr: { class: 'form-control d-none' } }) }}
+                            <div id="time-loading" class="text-muted small mt-1" style="display: none;">
+                                <i class="fas fa-spinner fa-spin me-1"></i>Chargement des heures disponibles...
+                            </div>
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.time) }}
+                            </div>
+                        </div>
+                    </div>
+
+                    {% if app.user %}
+                        <div class="alert alert-info mb-3">
+                            <i class="fas fa-user-check me-2"></i>
+                            Réservation pour : <strong>{{ app.user.phone }}</strong>
+                        </div>
+                    {% else %}
+                        <div class="mb-3">
+                            <label for="{{ form.clientPhone.vars.id }}" class="form-label">
+                                <i class="fas fa-phone me-2"></i>Votre numéro de téléphone
+                            </label>
+                            {{ form_widget(form.clientPhone, { attr: { class: 'form-control', placeholder: 'Ex: 01 23 45 67 89' } }) }}
+                            <div class="invalid-feedback">
+                                {{ form_errors(form.clientPhone) }}
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    <div class="mb-4">
+                        <label for="{{ form.price.vars.id }}" class="form-label">
+                            <i class="fas fa-euro-sign me-2"></i>Prix proposé (€)
+                        </label>
+                        {{ form_widget(form.price, { attr: { class: 'form-control', placeholder: 'Ex: 50' } }) }}
+                        <div class="invalid-feedback">
+                            {{ form_errors(form.price) }}
+                        </div>
+                        <small class="text-muted">Vous pourrez négocier ce prix avec le prestataire</small>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="negotiation">
+                        <label class="form-check-label" for="negotiation">
+                            <i class="fas fa-handshake me-2"></i>Souhaitez-vous négocier le prix ?
+                        </label>
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-reserve btn-lg">
+                            <i class="fas fa-check me-2"></i>Confirmer la réservation
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Home -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Retour à l'accueil
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.day-schedule {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #667eea;
+}
+
+.time-slots {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.time-slot {
+    background: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+}
+
+.time-slot:hover {
+    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-radius: 10px;
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dateInput = document.getElementById('booking_date');
+    
+    {% if availabilitiesByDay is not empty %}
+        // Jours disponibles (0 = dimanche, 1 = lundi, ..., 6 = samedi)
+        const availableDays = [
+            {% for dayKey in availabilitiesByDay|keys %}
+                {% if dayKey == 'monday' %}1,
+                {% elseif dayKey == 'tuesday' %}2,
+                {% elseif dayKey == 'wednesday' %}3,
+                {% elseif dayKey == 'thursday' %}4,
+                {% elseif dayKey == 'friday' %}5,
+                {% elseif dayKey == 'saturday' %}6,
+                {% elseif dayKey == 'sunday' %}0,
+                {% endif %}
+            {% endfor %}
+        ];
+        
+        if (dateInput) {
+            // Définir la date minimum (aujourd'hui)
+            const today = new Date();
+            const minDate = today.toISOString().split('T')[0];
+            dateInput.min = minDate;
+            
+            // Écouter les changements de date
+            dateInput.addEventListener('input', function() {
+                const selectedDate = new Date(this.value);
+                const dayOfWeek = selectedDate.getDay();
+                
+                if (!availableDays.includes(dayOfWeek)) {
+                    alert('⚠️ Le prestataire n\'est pas disponible ce jour-là. Veuillez choisir un autre jour.');
+                    this.value = '';
+                    document.getElementById('time-select').disabled = true;
+                    document.getElementById('time-select').innerHTML = '<option value="">Sélectionnez d\'abord une date</option>';
+                } else {
+                    // Charger les heures disponibles pour cette date
+                    loadAvailableTimes(this.value);
+                }
+            });
+            
+            // Message d'aide
+            dateInput.addEventListener('focus', function() {
+                const daysNames = {
+                    0: 'Dimanche', 1: 'Lundi', 2: 'Mardi', 3: 'Mercredi',
+                    4: 'Jeudi', 5: 'Vendredi', 6: 'Samedi'
+                };
+                const availableNames = availableDays.map(d => daysNames[d]).join(', ');
+                console.log('Jours disponibles: ' + availableNames);
+            });
+        }
+    {% endif %}
+    
+    // Fonction pour charger les heures disponibles via API
+    const timeSelect = document.getElementById('time-select');
+    const timeInput = document.getElementById('{{ form.time.vars.id }}');
+    const timeLoading = document.getElementById('time-loading');
+    const providerId = {{ provider.id }};
+    
+    async function loadAvailableTimes(date) {
+        if (!date) return;
+        
+        // Afficher le loader
+        timeLoading.style.display = 'block';
+        timeSelect.disabled = true;
+        timeSelect.innerHTML = '<option value="">Chargement...</option>';
+        
+        try {
+            const response = await fetch(`/api/available-times/${providerId}/${date}`);
+            const data = await response.json();
+            
+            // Réinitialiser les options
+            timeSelect.innerHTML = '';
+            
+            if (data.availableTimes && data.availableTimes.length > 0) {
+                // Option par défaut
+                const defaultOption = document.createElement('option');
+                defaultOption.value = '';
+                defaultOption.textContent = 'Choisissez une heure';
+                timeSelect.appendChild(defaultOption);
+                
+                // Ajouter les heures disponibles
+                data.availableTimes.forEach(time => {
+                    const option = document.createElement('option');
+                    option.value = time;
+                    option.textContent = time;
+                    timeSelect.appendChild(option);
+                });
+                
+                timeSelect.disabled = false;
+            } else {
+                const noTimeOption = document.createElement('option');
+                noTimeOption.value = '';
+                noTimeOption.textContent = 'Aucun créneau disponible';
+                timeSelect.appendChild(noTimeOption);
+            }
+            
+            timeLoading.style.display = 'none';
+        } catch (error) {
+            console.error('Erreur lors du chargement des heures:', error);
+            timeSelect.innerHTML = '<option value="">Erreur de chargement</option>';
+            timeLoading.style.display = 'none';
+        }
+    }
+    
+    // Synchroniser le select visible avec l'input caché
+    timeSelect.addEventListener('change', function() {
+        timeInput.value = this.value;
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,147 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier {{ provider.name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-9">
+            <div class="text-center">
+                <div class="hero-icon mb-3">
+                    <i class="fas fa-edit"></i>
+                </div>
+                <h1 class="display-5 mb-2">Mettre à jour le prestataire</h1>
+                <p class="lead text-muted">Ajustez les informations publiques et la photo de {{ provider.name }}.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
+                    <span class="badge-soft"><i class="fas fa-shield-alt me-1"></i>Profil vérifié</span>
+                    <span class="badge-soft"><i class="fas fa-pen me-1"></i>Mises à jour illimitées</span>
+                    <span class="badge-soft"><i class="fas fa-clock me-1"></i>Réponse moyenne : 24h</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Image Preview -->
+    {% if provider.imageName %}
+    <div class="row justify-content-center mb-4">
+        <div class="col-lg-8">
+            <div class="text-center">
+                <h6 class="text-muted mb-3">Photo actuelle</h6>
+                <img src="{{ vich_uploader_asset(provider, 'imageFile') }}" alt="{{ provider.name }}" class="rounded-circle shadow" style="width: 120px; height: 120px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="provider-card card">
+                <div class="card-header bg-light d-flex align-items-center justify-content-between">
+                    <h5 class="mb-0"><i class="fas fa-edit me-2"></i>Informations du prestataire</h5>
+                    <span class="text-muted small">Dernière mise à jour conseillée : mensuelle</span>
+                </div>
+                <div class="card-body">
+                    {{ form_start(form, { attr: { class: 'needs-validation' } }) }}
+
+                    <div class="form-section">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-primary-subtle text-primary me-2"><i class="fas fa-user"></i></div>
+                            <div>
+                                <strong>Identité</strong>
+                                <div class="form-hint">Nom et catégorie visibles sur votre fiche.</div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="position-relative input-with-icon">
+                                    <span class="input-icon"><i class="fas fa-user"></i></span>
+                                    {{ form_widget(form.name, { attr: { class: 'form-control', placeholder: 'Ex: Dupont Services' } }) }}
+                                </div>
+                                <div class="invalid-feedback d-block">{{ form_errors(form.name) }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="position-relative input-with-icon">
+                                    <span class="input-icon"><i class="fas fa-briefcase"></i></span>
+                                    {{ form_widget(form.category, { attr: { class: 'form-control' } }) }}
+                                </div>
+                                <div class="invalid-feedback d-block">{{ form_errors(form.category) }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-primary-subtle text-primary me-2"><i class="fas fa-map-marker-alt"></i></div>
+                            <div>
+                                <strong>Coordonnées</strong>
+                                <div class="form-hint">Mettez à jour votre zone et votre numéro si besoin.</div>
+                            </div>
+                        </div>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="position-relative input-with-icon">
+                                    <span class="input-icon"><i class="fas fa-map-marker-alt"></i></span>
+                                    {{ form_widget(form.zone, { attr: { class: 'form-control' } }) }}
+                                </div>
+                                <div class="invalid-feedback d-block">{{ form_errors(form.zone) }}</div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="position-relative input-with-icon">
+                                    <span class="input-icon"><i class="fas fa-phone"></i></span>
+                                    {{ form_widget(form.phone, { attr: { class: 'form-control', placeholder: 'Ex: 01 23 45 67 89' } }) }}
+                                </div>
+                                <div class="invalid-feedback d-block">{{ form_errors(form.phone) }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <div class="d-flex align-items-center mb-3">
+                            <div class="icon-circle bg-primary-subtle text-primary me-2"><i class="fas fa-align-left"></i></div>
+                            <div>
+                                <strong>Présentation & média</strong>
+                                <div class="form-hint">Affichez vos compétences et rafraîchissez votre photo.</div>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <div class="position-relative input-with-icon">
+                                    <span class="input-icon"><i class="fas fa-euro-sign"></i></span>
+                                    {{ form_widget(form.price, { attr: { class: 'form-control', placeholder: 'Ex: 50.00' } }) }}
+                                </div>
+                                <div class="invalid-feedback d-block">{{ form_errors(form.price) }}</div>
+                                <small class="text-muted">Tarif indicatif pour vos prestations (facultatif).</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="position-relative input-with-icon">
+                                <span class="input-icon"><i class="fas fa-align-left"></i></span>
+                                {{ form_widget(form.description, { attr: { class: 'form-control', rows: 4, placeholder: 'Décrivez vos services, vos compétences et votre expérience...' } }) }}
+                            </div>
+                            <div class="invalid-feedback d-block">{{ form_errors(form.description) }}</div>
+                        </div>
+                        <div class="mb-2">
+                            {{ form_widget(form.imageFile, { attr: { class: 'form-control' } }) }}
+                            <div class="invalid-feedback d-block">{{ form_errors(form.imageFile) }}</div>
+                            <small class="text-muted">Laissez vide pour conserver l'image actuelle. Formats : JPG, PNG, GIF. Max : 5MB.</small>
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ path('provider_bookings') }}" class="btn btn-outline-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-2"></i>Annuler
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                        </button>
+                    </div>
+
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

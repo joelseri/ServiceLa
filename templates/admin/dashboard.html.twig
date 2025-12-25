@@ -1,0 +1,235 @@
+{% extends 'admin/base_admin.html.twig' %}
+
+{% block title %}Tableau de bord Admin{% endblock %}
+
+{% block admin_content %}
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: rgba(255,255,255,0.06);
+    --stroke: rgba(255,255,255,0.12);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --accent: #22d3ee;
+    --accent-2: #f97316;
+    --accent-3: #a855f7;
+    --success: #34d399;
+    --danger: #f43f5e;
+  }
+  body { background: radial-gradient(120% 120% at 10% 20%, rgba(56,189,248,0.08), transparent), radial-gradient(100% 120% at 90% 10%, rgba(168,85,247,0.10), transparent), #0b1223; }
+  .dash-hero { border-radius: 22px; background: linear-gradient(135deg, rgba(34,211,238,0.12), rgba(168,85,247,0.18)); padding: 28px 26px; border: 1px solid var(--stroke); box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+  .glow { position: relative; overflow: hidden; }
+  .glow::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 120% at 10% 10%, rgba(255,255,255,0.12), transparent); opacity: 0.6; pointer-events: none; }
+  .kpi-card { border-radius: 18px; padding: 18px; background: var(--card); border: 1px solid var(--stroke); color: var(--text); backdrop-filter: blur(12px); box-shadow: 0 10px 35px rgba(0,0,0,0.25); transition: transform .15s ease, border-color .2s ease; }
+  .kpi-card:hover { transform: translateY(-2px); border-color: rgba(255,255,255,0.2); }
+  .pill { padding: 6px 10px; border-radius: 999px; font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.06); border: 1px solid var(--stroke); }
+  .metric { font-size: 28px; font-weight: 700; color: #fff; }
+  .muted { color: var(--muted); }
+  .section-card { border-radius: 18px; background: var(--card); border: 1px solid var(--stroke); backdrop-filter: blur(10px); box-shadow: 0 10px 40px rgba(0,0,0,0.3); }
+  .progress-wrap { height: 10px; background: rgba(255,255,255,0.07); border-radius: 999px; overflow: hidden; border: 1px solid var(--stroke); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 12px; background: rgba(255,255,255,0.06); color: var(--text); border: 1px solid var(--stroke); font-size: 13px; }
+  .avatar { width: 40px; height: 40px; border-radius: 12px; background: rgba(255,255,255,0.08); display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: 700; border: 1px solid var(--stroke); }
+  .list-item { padding: 14px 0; border-bottom: 1px solid var(--stroke); }
+  .list-item:last-child { border-bottom: none; }
+  .badge-soft { padding: 6px 10px; border-radius: 10px; font-weight: 600; font-size: 12px; }
+  .badge-pending { background: rgba(249,115,22,0.18); color: #fb923c; border: 1px solid rgba(249,115,22,0.25); }
+  .badge-confirmed { background: rgba(34,211,238,0.18); color: #22d3ee; border: 1px solid rgba(34,211,238,0.25); }
+  .badge-completed { background: rgba(52,211,153,0.18); color: #34d399; border: 1px solid rgba(52,211,153,0.25); }
+  .badge-cancelled { background: rgba(244,63,94,0.18); color: #f43f5e; border: 1px solid rgba(244,63,94,0.25); }
+  .cta-btn { border-radius: 14px; padding: 12px 16px; font-weight: 600; border: 1px solid var(--stroke); color: #fff; text-decoration: none; transition: transform .1s ease; }
+  .cta-btn:hover { transform: translateY(-1px); }
+</style>
+
+<div class="container py-5 text-white">
+  <div class="dash-hero glow mb-4">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center">
+      <div class="mb-3 mb-lg-0">
+        <div class="pill mb-2">Administration</div>
+        <h1 class="fw-bold mb-1" style="letter-spacing: -0.02em;">Tableau de bord</h1>
+        <p class="muted mb-0">Vision globale des activités, statuts et derniers mouvements.</p>
+      </div>
+      <div class="d-flex gap-2">
+        <a href="{{ path('admin_category_new') }}" class="cta-btn" style="background: linear-gradient(135deg, #22d3ee, #0ea5e9);"><i class="fas fa-plus-circle me-2"></i>Catégorie</a>
+        <a href="{{ path('admin_zone_new') }}" class="cta-btn" style="background: linear-gradient(135deg, #a855f7, #6366f1);"><i class="fas fa-map-marker-alt me-2"></i>Zone</a>
+        <a href="{{ path('admin_provider_index') }}" class="cta-btn" style="background: linear-gradient(135deg, #f97316, #fb7185);"><i class="fas fa-user-tie me-2"></i>Prestataires</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="kpi-card h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="pill">Réservations</div>
+          <i class="fas fa-chart-line text-info"></i>
+        </div>
+        <div class="metric">{{ bookingCounts.total }}</div>
+        <div class="muted">Total historique</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="kpi-card h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="pill">Aujourd'hui</div>
+          <i class="fas fa-sun text-warning"></i>
+        </div>
+        <div class="metric">{{ todayBookings }}</div>
+        <div class="muted">Réservations créées</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="kpi-card h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="pill">Prestataires</div>
+          <i class="fas fa-user-tie text-success"></i>
+        </div>
+        <div class="metric">{{ providerCount }}</div>
+        <div class="muted">Actifs : {{ activeProviders }} | Bloqués : {{ blockedProviders }}</div>
+      </div>
+    </div>
+    <div class="col-12 col-md-6 col-lg-3">
+      <div class="kpi-card h-100">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <div class="pill">Clients</div>
+          <i class="fas fa-users text-primary"></i>
+        </div>
+        <div class="metric">{{ clientCount }}</div>
+        <div class="muted">Bloqués : {{ blockedClients }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-lg-7">
+      <div class="section-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <p class="pill mb-1">Pipeline des réservations</p>
+            <h5 class="fw-bold mb-0">État des dossiers</h5>
+          </div>
+          <span class="chip"><i class="fas fa-calendar-alt"></i> {{ "now"|date('d/m/Y') }}</span>
+        </div>
+
+        {% set total = bookingCounts.total ?: 1 %}
+        {% set statuses = {
+          'pending': {'label': 'En attente', 'value': bookingCounts.pending, 'color': 'linear-gradient(90deg,#f97316,#fb923c)'},
+          'confirmed': {'label': 'Confirmées', 'value': bookingCounts.confirmed, 'color': 'linear-gradient(90deg,#22d3ee,#0ea5e9)'},
+          'completed': {'label': 'Terminées', 'value': bookingCounts.completed, 'color': 'linear-gradient(90deg,#34d399,#10b981)'},
+          'cancelled': {'label': 'Annulées', 'value': bookingCounts.cancelled, 'color': 'linear-gradient(90deg,#f43f5e,#fb7185)'}
+        } %}
+
+        <div class="row g-3">
+          {% for key, s in statuses %}
+            <div class="col-12 col-md-6">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="muted">{{ s.label }}</span>
+                <span class="text-white fw-semibold">{{ s.value }}</span>
+              </div>
+              {% set percent = (s.value / total * 100) | round(0) %}
+              <div class="progress-wrap">
+                <div style="width: {{ percent }}%; height: 100%; background: {{ s.color }};"></div>
+              </div>
+              <small class="muted">{{ percent }} % du total</small>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-5">
+      <div class="section-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <p class="pill mb-1">Réservations récentes</p>
+            <h5 class="fw-bold mb-0">Derniers mouvements</h5>
+          </div>
+          <a href="{{ path('admin_provider_index') }}" class="muted text-decoration-none">Voir plus</a>
+        </div>
+        {% for booking in latestBookings %}
+          <div class="list-item d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center gap-3">
+              <div class="avatar">{{ booking.id }}</div>
+              <div>
+                <div class="fw-semibold text-white">{{ booking.provider.name ?? 'Prestataire' }}</div>
+                <div class="muted">Client {{ booking.client.phone ?? 'N/A' }} • {{ booking.createdAt|date('d/m H:i') }}</div>
+              </div>
+            </div>
+            <div>
+              {% set st = booking.status %}
+              {% if st == 'pending' %}
+                <span class="badge-soft badge-pending">En attente</span>
+              {% elseif st == 'confirmed' %}
+                <span class="badge-soft badge-confirmed">Confirmée</span>
+              {% elseif st == 'completed' %}
+                <span class="badge-soft badge-completed">Terminée</span>
+              {% elseif st == 'cancelled' %}
+                <span class="badge-soft badge-cancelled">Annulée</span>
+              {% else %}
+                <span class="chip">{{ st }}</span>
+              {% endif %}
+            </div>
+          </div>
+        {% else %}
+          <p class="muted mb-0">Aucune réservation récente.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-12 col-lg-6">
+      <div class="section-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <p class="pill mb-1">Prestataires</p>
+            <h5 class="fw-bold mb-0">Nouveaux inscrits</h5>
+          </div>
+          <a href="{{ path('admin_provider_index') }}" class="muted text-decoration-none">Tous les prestataires</a>
+        </div>
+        {% for provider in latestProviders %}
+          <div class="list-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold text-white">{{ provider.name }}</div>
+              <div class="muted">{{ provider.phone }} • {{ provider.createdAt|date('d/m/Y H:i') }}</div>
+            </div>
+            {% if provider.status == 'blocked' %}
+              <span class="badge-soft badge-cancelled">Bloqué</span>
+            {% else %}
+              <span class="badge-soft badge-confirmed">Actif</span>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="muted mb-0">Aucun prestataire récent.</p>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-12 col-lg-6">
+      <div class="section-card p-4 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <div>
+            <p class="pill mb-1">Clients</p>
+            <h5 class="fw-bold mb-0">Derniers comptes</h5>
+          </div>
+          <a href="{{ path('admin_client_index') }}" class="muted text-decoration-none">Tous les clients</a>
+        </div>
+        {% for client in latestClients %}
+          <div class="list-item d-flex justify-content-between align-items-center">
+            <div>
+              <div class="fw-semibold text-white">{{ client.phone }}</div>
+              <div class="muted">Inscrit le {{ client.createdAt|date('d/m/Y H:i') }}</div>
+            </div>
+            {% if client.isBlocked %}
+              <span class="badge-soft badge-cancelled">Bloqué</span>
+            {% else %}
+              <span class="badge-soft badge-confirmed">Actif</span>
+            {% endif %}
+          </div>
+        {% else %}
+          <p class="muted mb-0">Aucun client récent.</p>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

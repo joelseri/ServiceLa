@@ -1,0 +1,204 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes badges - {{ provider.name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="fas fa-award text-primary"></i> Mes badges et certifications
+            </h1>
+            <p class="text-muted">Gérez vos badges de confiance</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('provider_dashboard', {id: provider.id}) }}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+    </div>
+
+    <!-- Info -->
+    <div class="alert alert-info mb-4">
+        <i class="fas fa-info-circle me-2"></i>
+        <strong>Note:</strong> Les badges augmentent la confiance des clients. Pour obtenir la vérification officielle, contactez l'administration avec vos documents d'identité.
+    </div>
+
+    <!-- Formulaire -->
+    <div class="row">
+        <div class="col-lg-8">
+            <form method="post">
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <i class="fas fa-shield-check fa-3x text-primary"></i>
+                            </div>
+                            <div class="col-md-7">
+                                <h5 class="mb-1">Identité vérifiée</h5>
+                                <p class="text-muted mb-0">Votre identité a été vérifiée par l'administration</p>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="isVerified" name="isVerified" value="1" {{ provider.isVerified ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="isVerified">Actif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <i class="fas fa-crown fa-3x text-warning"></i>
+                            </div>
+                            <div class="col-md-7">
+                                <h5 class="mb-1">Prestataire Premium</h5>
+                                <p class="text-muted mb-0">Accès aux fonctionnalités avancées et mise en avant</p>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="isPremium" name="isPremium" value="1" {{ provider.isPremium ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="isPremium">Actif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <i class="fas fa-star fa-3x text-success"></i>
+                            </div>
+                            <div class="col-md-7">
+                                <h5 class="mb-1">Mieux noté</h5>
+                                <p class="text-muted mb-0">Excellent taux de satisfaction client (> 4.5/5)</p>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="isTopRated" name="isTopRated" value="1" {{ provider.isTopRated ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="isTopRated">Actif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <div class="row align-items-center">
+                            <div class="col-md-2 text-center">
+                                <i class="fas fa-certificate fa-3x text-info"></i>
+                            </div>
+                            <div class="col-md-7">
+                                <h5 class="mb-1">Professionnel certifié</h5>
+                                <p class="text-muted mb-0">Diplômes et certifications professionnelles validées</p>
+                            </div>
+                            <div class="col-md-3 text-end">
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="isCertified" name="isCertified" value="1" {{ provider.isCertified ? 'checked' : '' }}>
+                                    <label class="form-check-label" for="isCertified">Actif</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg w-100">
+                    <i class="fas fa-save me-2"></i>Enregistrer les modifications
+                </button>
+            </form>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header bg-light">
+                    <h5 class="mb-0"><i class="fas fa-lightbulb me-2"></i>Aperçu</h5>
+                </div>
+                <div class="card-body">
+                    <p class="text-muted mb-3">Vos badges actifs s'affichent ainsi :</p>
+                    
+                    <div class="d-flex flex-wrap gap-2">
+                        {% if provider.isVerified %}
+                            <span class="badge bg-primary" style="font-size: 0.9rem;">
+                                <i class="fas fa-shield-check me-1"></i>Vérifié
+                            </span>
+                        {% endif %}
+                        
+                        {% if provider.isPremium %}
+                            <span class="badge bg-warning text-dark" style="font-size: 0.9rem;">
+                                <i class="fas fa-crown me-1"></i>Premium
+                            </span>
+                        {% endif %}
+                        
+                        {% if provider.isTopRated %}
+                            <span class="badge bg-success" style="font-size: 0.9rem;">
+                                <i class="fas fa-star me-1"></i>Mieux noté
+                            </span>
+                        {% endif %}
+                        
+                        {% if provider.isCertified %}
+                            <span class="badge bg-info" style="font-size: 0.9rem;">
+                                <i class="fas fa-certificate me-1"></i>Certifié
+                            </span>
+                        {% endif %}
+                        
+                        {% if not provider.isVerified and not provider.isPremium and not provider.isTopRated and not provider.isCertified %}
+                            <p class="text-muted small">Aucun badge actif</p>
+                        {% endif %}
+                    </div>
+
+                    {% if provider.verifiedAt %}
+                        <hr>
+                        <small class="text-muted">
+                            <i class="fas fa-calendar me-1"></i>
+                            Vérifié le {{ provider.verifiedAt|date('d/m/Y') }}
+                        </small>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-body">
+                    <h6 class="text-primary"><i class="fas fa-question-circle me-2"></i>Comment obtenir des badges ?</h6>
+                    <ul class="small mb-0">
+                        <li>Vérification : Envoyez vos documents d'identité</li>
+                        <li>Premium : Contactez l'administration</li>
+                        <li>Mieux noté : Maintenez un excellent service</li>
+                        <li>Certifié : Envoyez vos diplômes/certifications</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-switch .form-check-input {
+    width: 3em;
+    height: 1.5em;
+}
+
+.card {
+    transition: all 0.3s;
+}
+
+.card:hover {
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+</style>
+{% endblock %}

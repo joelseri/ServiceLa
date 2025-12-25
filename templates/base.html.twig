@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        {% block stylesheets %}
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+            <link rel="stylesheet" href="{{ asset('css/home-minimal.css') }}">
+            {{ encore_entry_link_tags('app') }}
+        {% endblock %}
+        <style>
+            * { font-family: 'Poppins', sans-serif; }
+            body { overflow-x: hidden; }
+            .navbar { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%) !important; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+            .navbar-brand { font-weight: 700; font-size: 1.5rem; letter-spacing: 0.5px; }
+
+            .hero-section h1 { font-weight: 700; font-size: 3rem; line-height: 1.2; animation: slideInDown 0.8s ease-out; }
+            .hero-section p { font-size: 1.2rem; animation: slideInUp 0.8s ease-out 0.2s both; }
+            .hero-btn { animation: slideInUp 0.8s ease-out 0.4s both; }
+            .text-white-75 { color: rgba(255,255,255,0.75); }
+            .hero-card { border-radius: 20px; border: 1px solid #eef1ff; }
+            .mini-stat { padding: 10px 12px; border: 1px dashed #e5e7ef; border-radius: 12px; background: #f9f9fb; }
+            .icon-circle { width: 42px; height: 42px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 0.95rem; }
+            .bg-primary-subtle { background: rgba(30, 77, 139, 0.12); }
+            .bg-warning-subtle { background: rgba(255,193,7,0.15); }
+            .bg-success-subtle { background: rgba(40,167,69,0.12); }
+            .avatar-stack { display: inline-flex; }
+            .avatar { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; margin-left: -8px; border: 2px solid var(--color-primary); }
+            @keyframes slideInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+            @keyframes slideInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+            .stat-card { padding: 30px 20px; background: white; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; margin-bottom: 20px; }
+            .stat-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(30, 77, 139, 0.2); }
+            .stat-card h2 { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 700; font-size: 2.5rem; }
+            .search-box { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 40px rgba(0,0,0,0.1); margin-bottom: 40px; }
+            .search-box h2 { font-weight: 700; color: #333; margin-bottom: 25px; }
+            .form-label { font-weight: 600; color: #555; margin-bottom: 8px; }
+            .form-control, .form-select { border: 2px solid #e0e0e0; border-radius: 10px; padding: 10px 15px; font-size: 0.95rem; transition: all 0.3s ease; }
+            .form-control:focus, .form-select:focus { border-color: var(--color-primary); box-shadow: 0 0 0 0.2rem rgba(30, 77, 139, 0.15); }
+            .btn-search { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); border: none; font-weight: 600; border-radius: 10px; padding: 10px 30px; transition: transform 0.3s ease, box-shadow 0.3s ease; color: white; }
+            .btn-search:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(30, 77, 139, 0.3); color: white; }
+            .provider-card { border: none; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 20px rgba(0,0,0,0.1); transition: transform 0.3s ease, box-shadow 0.3s ease; height: 100%; }
+            .provider-card:hover { transform: translateY(-10px); box-shadow: 0 15px 40px rgba(30, 77, 139, 0.2); }
+            .provider-card img { transition: transform 0.3s ease; }
+            .provider-card:hover img { transform: scale(1.05); }
+            .provider-card .card-title { font-weight: 700; color: #333; font-size: 1.3rem; }
+            .provider-category { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 600; }
+            .btn-reserve { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); border: none; font-weight: 600; border-radius: 10px; transition: all 0.3s ease; color: white; }
+            .btn-reserve:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(30, 77, 139, 0.3); color: white; }
+            .feature-section { background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); }
+            .feature-card { background: white; padding: 30px; border-radius: 15px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; box-shadow: 0 5px 15px rgba(0,0,0,0.08); }
+            .feature-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+            .feature-icon { width: 80px; height: 80px; margin: 0 auto 20px; background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; }
+            .feature-card h4 { font-weight: 700; color: #333; margin: 15px 0; }
+            .cta-section { background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%); position: relative; overflow: hidden; }
+            .cta-section::before { content: ''; position: absolute; width: 500px; height: 500px; background: rgba(255,255,255,0.1); border-radius: 50%; top: -200px; right: -200px; }
+            .cta-section h2 { font-weight: 700; font-size: 2.5rem; position: relative; z-index: 1; }
+            .cta-btn { background: white; color: var(--color-primary); font-weight: 600; border-radius: 10px; padding: 12px 40px; transition: all 0.3s ease; position: relative; z-index: 1; }
+            .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,0.2); color: var(--color-primary); }
+            footer { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-top: 3px solid var(--color-primary-2); }
+            .empty-state { padding: 60px 20px; text-align: center; }
+            .empty-state i { color: var(--color-primary); font-size: 4rem; margin-bottom: 20px; opacity: 0.5; }
+            .rating-stars { color: #ffc107; }
+            .min-vh-75 { min-height: 75vh; }
+            /* Form helpers */
+            .form-section { border: 1px dashed #e5e7ef; background: #f9f9fb; border-radius: 12px; padding: 18px 16px; margin-bottom: 16px; }
+            .form-hint { font-size: 0.9rem; color: #6c757d; }
+            .badge-soft { background: rgba(30, 77, 139, 0.12); color: var(--color-primary-dark); border-radius: 999px; font-weight: 600; padding: 8px 14px; }
+            .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #8a8fa7; }
+            .input-with-icon input, .input-with-icon textarea, .input-with-icon select { padding-left: 38px; }
+        </style>
+
+        {% block javascripts %}
+            {{ encore_entry_script_tags('app') }}
+        {% endblock %}
+    </head>
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark">
+            <div class="container">
+                <a class="navbar-brand" href="{{ path('app_home') }}">
+                    <i class="fas fa-tools me-2"></i>Service Là
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ path('provider_new') }}">Devenir prestataire</a>
+                        </li>
+                        {% if is_granted('ROLE_ADMIN') %}
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-shield-alt"></i> Admin
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="adminMenu">
+                                    <li><a class="dropdown-item" href="{{ path('admin_dashboard') }}">Tableau de bord</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('admin_client_index') }}">Clients</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('admin_provider_index') }}">Prestataires</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('admin_category_index') }}">Catégories</a></li>
+                                    <li><a class="dropdown-item" href="{{ path('admin_zone_index') }}">Zones</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="{{ path('app_admin_logout') }}">Déconnexion admin</a></li>
+                                </ul>
+                            </li>
+                        {% elseif app.user %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('client_dashboard') }}">
+                                    <i class="fas fa-user"></i> Mon compte
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_logout') }}">
+                                    <i class="fas fa-sign-out-alt"></i> Déconnexion
+                                </a>
+                            </li>
+                        {% else %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_login') }}">
+                                    <i class="fas fa-sign-in-alt"></i> Connexion
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ path('app_admin_login') }}">
+                                    <i class="fas fa-user-shield"></i> Admin
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-light btn-sm ms-2" href="{{ path('app_register') }}">
+                                    <i class="fas fa-user-plus"></i> Inscription
+                                </a>
+                            </li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        {% include 'partials/_flashes.html.twig' %}
+        {% include 'partials/_confirm_modal.html.twig' %}
+
+        {% block body %}{% endblock %}
+
+        <footer class="text-white py-4 mt-5">
+            <div class="container text-center">
+                <p>&copy; 2025 Service Là. Tous droits réservés.</p>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,462 @@
+/* === HOME PAGE MINIMAL DESIGN === */
+
+/* Hero Section */
+.hero-minimal {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+}
+
+.min-vh-75 {
+    min-height: 75vh;
+}
+
+/* Search Hero */
+.search-hero {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 50px;
+    padding: 8px;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    padding: 15px 25px;
+    font-size: 1.1rem;
+    flex: 1;
+    background: transparent;
+}
+
+.search-input::placeholder {
+    color: #adb5bd;
+}
+
+.search-btn {
+    background: #212529;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.search-btn:hover {
+    transform: scale(1.05);
+    background: #000;
+}
+
+/* Chips */
+.chip {
+    display: inline-block;
+    padding: 8px 20px;
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #495057;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+.chip:hover {
+    border-color: #212529;
+    transform: translateY(-2px);
+}
+
+/* Provider Card Minimal */
+.provider-card-minimal {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid #e9ecef;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.provider-card-minimal:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.provider-image {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.provider-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.provider-card-minimal:hover .provider-image img {
+    transform: scale(1.05);
+}
+
+.provider-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #adb5bd;
+}
+
+.verified-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-primary);
+    font-size: 1rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.provider-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.provider-name {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #212529;
+    min-height: 28px;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.provider-category {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 8px;
+    min-height: 20px;
+}
+
+.provider-location {
+    font-size: 0.8rem;
+    color: #868e96;
+    margin-bottom: 10px;
+    min-height: 18px;
+}
+
+.provider-description {
+    font-size: 0.85rem;
+    color: #6c757d;
+    margin-bottom: 12px;
+    line-height: 1.5;
+    min-height: 40px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.provider-rating {
+    margin-bottom: 10px;
+    min-height: 24px;
+}
+
+.rating-value {
+    color: #ffc107;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.rating-count {
+    color: #6c757d;
+    font-size: 0.85rem;
+    margin-left: 5px;
+}
+
+.provider-price {
+    font-size: 0.9rem;
+    color: #495057;
+    margin-bottom: 12px;
+    min-height: 22px;
+}
+
+.provider-badges {
+    display: flex;
+    gap: 6px;
+    margin-bottom: auto;
+    min-height: 28px;
+    flex-wrap: wrap;
+}
+
+.mini-badge {
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.mini-badge.premium {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.mini-badge.top {
+    background: #d1e7dd;
+    color: #0f5132;
+}
+
+.mini-badge.certified {
+    background: #cfe2ff;
+    color: #084298;
+}
+
+.btn-book {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #212529;
+    color: white;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.2s;
+    margin-top: 15px;
+    flex-shrink: 0;
+}
+
+.btn-book:hover {
+    background: #000;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Feature Minimal */
+.feature-minimal {
+    padding: 20px;
+}
+
+.feature-number {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #212529;
+    color: white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.feature-minimal h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* CTA Minimal */
+.cta-minimal {
+    background: #f8f9fa;
+}
+
+.cta-minimal h2 {
+    font-weight: 700;
+}
+
+/* Empty State */
+.empty-state-minimal {
+    text-centered: center;
+    padding: 60px 20px;
+}
+
+.empty-state-minimal i {
+    opacity: 0.3;
+}
+
+/* === SEARCH FILTERS === */
+
+.search-filters-section {
+    background: #f8f9fa;
+    padding: 30px 0;
+}
+
+/* Quick Filters */
+.quick-filters h6 {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.category-pills {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.category-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 20px;
+    background: white;
+    border: 2px solid #e9ecef;
+    border-radius: 25px;
+    color: #495057;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.3s;
+}
+
+.category-pill:hover {
+    border-color: #212529;
+    background: #212529;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.category-pill.active {
+    background: #212529;
+    border-color: #212529;
+    color: white;
+}
+
+.category-pill i {
+    font-size: 0.85rem;
+}
+
+/* Advanced Filters */
+.advanced-filters-bar {
+    text-align: center;
+}
+
+.filter-toggle-btn {
+    background: white;
+    border: 1px solid #dee2e6;
+    padding: 12px 30px;
+    border-radius: 25px;
+    color: #495057;
+    font-weight: 500;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.filter-toggle-btn:hover {
+    background: #212529;
+    color: white;
+    border-color: #212529;
+}
+
+.advanced-filters-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.filter-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.filter-select {
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.filter-select:focus {
+    border-color: #212529;
+    box-shadow: 0 0 0 0.2rem rgba(33, 37, 41, 0.15);
+}
+
+.filter-apply-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Results Header */
+.results-header {
+    padding: 20px 0;
+}
+
+.results-header h5 {
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-minimal {
+        min-height: auto;
+        padding: 40px 0;
+    }
+    
+    .search-hero {
+        border-radius: 30px;
+    }
+    
+    .search-input {
+        font-size: 1rem;
+        padding: 12px 20px;
+    }
+    
+    .search-btn {
+        width: 48px;
+        height: 48px;
+    }
+    
+    .chip {
+        font-size: 0.8rem;
+        padding: 6px 15px;
+    }
+    
+    .provider-image {
+        height: 180px;
+    }
+    
+    .category-pill {
+        font-size: 0.85rem;
+        padding: 8px 16px;
+    }
+    
+    .filter-toggle-btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .advanced-filters-card {
+        padding: 20px;
+    }
+}

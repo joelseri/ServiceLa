@@ -1,0 +1,170 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ma galerie - {{ provider.name }}{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h1 class="mb-2">
+                <i class="fas fa-images text-primary"></i> Ma galerie de réalisations
+            </h1>
+            <p class="text-muted">Montrez vos meilleurs travaux aux clients</p>
+        </div>
+        <div class="col-md-4 text-end">
+            <a href="{{ path('provider_dashboard', {id: provider.id}) }}" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left"></i> Retour
+            </a>
+        </div>
+    </div>
+
+    <!-- Formulaire ajout photo -->
+    <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+            <h5 class="mb-0"><i class="fas fa-plus-circle me-2"></i>Ajouter une photo</h5>
+        </div>
+        <div class="card-body">
+            <form action="{{ path('provider_add_portfolio', {id: provider.id}) }}" method="post" enctype="multipart/form-data">
+                <div class="row">
+                    <div class="col-md-8 mb-3">
+                        <label for="image" class="form-label">
+                            <i class="fas fa-image me-2"></i>Photo de réalisation *
+                        </label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*" required>
+                        <small class="text-muted">Format accepté : JPG, PNG, JPEG (Max 5MB)</small>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="description" class="form-label">
+                            <i class="fas fa-comment me-2"></i>Description (optionnel)
+                        </label>
+                        <textarea class="form-control" id="description" name="description" rows="2" placeholder="Ex: Coiffure afro, Réparation plomberie..."></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-upload me-2"></i>Ajouter la photo
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Galerie -->
+    <div class="card">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-th me-2"></i>Mes photos ({{ portfolios|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if portfolios is empty %}
+                <div class="text-center py-5">
+                    <i class="fas fa-camera fa-3x text-muted mb-3"></i>
+                    <p class="text-muted">Aucune photo pour le moment. Ajoutez vos réalisations !</p>
+                </div>
+            {% else %}
+                <div class="row g-3">
+                    {% for portfolio in portfolios %}
+                        <div class="col-md-4 col-lg-3">
+                            <div class="portfolio-card">
+                                <div class="portfolio-image">
+                                    <img src="{{ vich_uploader_asset(portfolio, 'imageFile') }}" 
+                                         alt="{{ portfolio.description|default('Réalisation') }}"
+                                         class="img-fluid">
+                                    <div class="portfolio-overlay">
+                                        <a href="{{ vich_uploader_asset(portfolio, 'imageFile') }}" 
+                                           target="_blank" 
+                                           class="btn btn-light btn-sm me-2">
+                                            <i class="fas fa-eye"></i>
+                                        </a>
+                                        <form action="{{ path('provider_delete_portfolio', {id: provider.id, portfolioId: portfolio.id}) }}" 
+                                              method="post" 
+                                              style="display: inline;">
+                                            <button type="submit" class="btn btn-danger btn-sm" data-confirm="Supprimer cette photo ?">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                {% if portfolio.description %}
+                                    <div class="portfolio-description">
+                                        <small class="text-muted">{{ portfolio.description }}</small>
+                                    </div>
+                                {% endif %}
+                                <div class="portfolio-date">
+                                    <small class="text-muted">
+                                        <i class="fas fa-calendar"></i> {{ portfolio.createdAt|date('d/m/Y') }}
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<style>
+.portfolio-card {
+    position: relative;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.portfolio-image {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.portfolio-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.portfolio-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.portfolio-card:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+.portfolio-description {
+    padding: 10px;
+    background: #f8f9fa;
+    min-height: 50px;
+}
+
+.portfolio-date {
+    padding: 5px 10px;
+    background: white;
+    border-top: 1px solid #e9ecef;
+}
+</style>
+{% endblock %}
