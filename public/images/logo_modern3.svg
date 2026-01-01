@@ -1,0 +1,22 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond avec ombre -->
+  <rect width="200" height="60" fill="#ffffff" rx="15"/>
+  <rect x="2" y="2" width="196" height="56" fill="none" stroke="#f7f8fb" stroke-width="1" rx="13"/>
+  
+  <!-- Symbole : Bouclier moderne -->
+  <g transform="translate(10, 10)">
+    <path d="M10 5 L25 5 L30 15 L25 25 L10 25 Z" fill="url(#shieldGrad)"/>
+    <defs>
+      <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#1e4d8b;stop-opacity:1" />
+        <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+      </linearGradient>
+    </defs>
+    <!-- Étoile à l'intérieur -->
+    <polygon points="20,10 21,13 24,13 22,15 23,18 20,16 17,18 18,15 16,13 19,13" fill="#f59e0b"/>
+  </g>
+  
+  <!-- Texte -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#1e4d8b">Service</text>
+  <text x="50" y="43" font-family="Arial, sans-serif" font-size="19" font-weight="bold" fill="#f59e0b">Là</text>
+</svg>

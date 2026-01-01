@@ -1,0 +1,18 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fond -->
+  <rect width="200" height="60" fill="#ffffff" rx="10"/>
+  
+  <!-- Symbole (S stylisé avec flèche) -->
+  <g transform="translate(10, 15)">
+    <!-- S courbé -->
+    <path d="M5 10 Q15 5 25 10 Q35 15 25 20 Q15 25 5 20 Q-5 15 5 10 Z" fill="#1e4d8b"/>
+    <!-- Flèche pointant vers le haut -->
+    <polygon points="15,5 12,10 18,10" fill="#f59e0b"/>
+    <!-- Cercle accent -->
+    <circle cx="15" cy="15" r="2" fill="#2563eb"/>
+  </g>
+  
+  <!-- Texte -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#1e4d8b">Service</text>
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#f59e0b">Là</text>
+</svg>

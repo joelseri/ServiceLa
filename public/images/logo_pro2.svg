@@ -1,0 +1,25 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gradBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e4d8b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2563eb;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="gradAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1a3a66;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Fond avec ombre -->
+  <rect width="200" height="60" fill="#ffffff" rx="10" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+  
+  <!-- Symbole : Flèche stylisée avec courbes -->
+  <g transform="translate(10, 15)">
+    <path d="M5 20 Q15 10 25 20 Q15 30 5 20 Z" fill="url(#gradBlue)"/>
+    <path d="M10 15 Q15 10 20 15" fill="none" stroke="url(#gradAccent)" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="15" cy="20" r="2" fill="#f59e0b"/>
+  </g>
+  
+  <!-- Texte intégré -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="url(#gradBlue)">Service</text>
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#f59e0b">Là</text>
+</svg>

@@ -19,3 +19,6 @@ body.admin{background:radial-gradient(120% 120% at 10% 20%, rgba(56,189,248,0.08
 .badge-confirmed{background:rgba(34,211,238,0.18);color:#22d3ee;border:1px solid rgba(34,211,238,0.25)}
 .badge-completed{background:rgba(52,211,153,0.18);color:#34d399;border:1px solid rgba(52,211,153,0.25)}
 .badge-cancelled{background:rgba(244,63,94,0.18);color:#f43f5e;border:1px solid rgba(244,63,94,0.25)}
+
+/* Import extra admin rules */
+@import './admin_extra.scss';

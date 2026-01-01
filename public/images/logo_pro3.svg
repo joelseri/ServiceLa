@@ -1,0 +1,26 @@
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gradRadial" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#2563eb;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#1e4d8b;stop-opacity:1" />
+    </radialGradient>
+    <linearGradient id="gradText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#1e4d8b;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#f59e0b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <!-- Fond avec ombre -->
+  <rect width="200" height="60" fill="#ffffff" rx="10" filter="drop-shadow(0 2px 4px rgba(0,0,0,0.1))"/>
+  
+  <!-- Symbole : Cercle divisé -->
+  <g transform="translate(10, 15)">
+    <circle cx="15" cy="15" r="12" fill="url(#gradRadial)" stroke="#1a3a66" stroke-width="1"/>
+    <path d="M15 3 L15 27" stroke="#f59e0b" stroke-width="2"/>
+    <path d="M3 15 L27 15" stroke="#f59e0b" stroke-width="2"/>
+    <circle cx="15" cy="15" r="4" fill="#ffffff"/>
+  </g>
+  
+  <!-- Texte avec gradient -->
+  <text x="50" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="url(#gradText)">Service</text>
+  <text x="50" y="42" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#f59e0b">Là</text>
+</svg>

@@ -448,6 +448,10 @@
   /* Switcher de thème */
   .theme-switcher .btn { font-size: .85rem; padding: .4rem .6rem; }
   .theme-switcher .btn.active { box-shadow: inset 0 0 0 1px var(--accent-border-strong); }
+  /* Focus styles for accessibility */
+  .admin-nav-link:focus { outline: 3px solid rgba(99,102,241,0.12); box-shadow: 0 0 0 4px rgba(99,102,241,0.06); }
+  .admin-nav-link:focus-visible { outline-offset: 2px; }
+  .cta-btn:focus { outline: 3px solid rgba(102,126,234,0.12); box-shadow: 0 0 0 4px rgba(102,126,234,0.06); }
 </style>
 
 <div class="container-fluid" style="background: var(--main-bg); min-height: 100vh;">
