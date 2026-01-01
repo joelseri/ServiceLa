@@ -5,7 +5,7 @@
 
 FROM node:18-bullseye AS node_builder
 WORKDIR /app
-COPY package*.json yarn.lock package-lock.json* ./
+COPY package*.json package-lock.json* ./
 RUN npm ci --prefer-offline --no-audit
 COPY . .
 RUN npm run build

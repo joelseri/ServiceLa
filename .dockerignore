@@ -4,7 +4,6 @@ var/*
 .git
 .gitignore
 tests
-docker
 *.log
 *.env
 public/uploads
